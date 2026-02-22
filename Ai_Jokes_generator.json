@@ -1,0 +1,148 @@
+{
+  "name": "Ai_Jokes_generator",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Smart Jokes Generator",
+        "formDescription": "=এটি একটি স্মার্ট Jokes Generator Automation, যা নির্দিষ্ট টপিক দিলে স্বয়ংক্রিয়ভাবে মজার ও ক্রিয়েটিভ জোক তৈরি করে।\nকনটেন্ট আইডিয়া, এন্টারটেইনমেন্ট, এনগেজমেন্ট ও ফান ইন্টারঅ্যাকশনের জন্য এটি একটি কার্যকর টুল।\n\n👨‍💻 Developed by MIZANUR RAHMAN\nAutomation Builder | AI & Digital Solutions",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "placeholder": "Enter Your Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email ",
+              "placeholder": "Enter Your Email "
+            },
+            {
+              "fieldLabel": "Jokes Topic",
+              "placeholder": "Your Idea",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -368,
+        -32
+      ],
+      "id": "116d9933-f231-41ab-a839-655b97e9a216",
+      "name": "jokes generator",
+      "webhookId": "cdd9ebcf-430c-4317-8392-b0d38befe6b4"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "=<div style=\"font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 500px; margin: auto; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);\">\n  \n  <div style=\"background: linear-gradient(45deg, #ff512f, #dd2476); padding: 20px; text-align: center;\">\n    <h2 style=\"color: white; margin: 0; font-size: 24px;\">😂 আপনার জোক প্রস্তুত!</h2>\n  </div>\n\n  <div style=\"background: #1a1a1a; padding: 25px; color: #ececec; border: 1px solid #333;\">\n    <div style=\"line-height: 1.8; font-size: 18px; text-align: left; white-space: pre-line;\">\n      {{ $json.output }}\n    </div>\n  </div>\n\n  <div style=\"background: #1a1a1a; padding: 10px; text-align: center; border-top: 1px dashed #444;\">\n    <span style=\"color: #777; font-size: 12px;\">Generated with ❤️ by Smart Jokes Generator</span>\n  </div>\n</div>"
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        208,
+        -64
+      ],
+      "id": "0b8ad47c-6261-4b6c-964e-63f969545404",
+      "name": "Form End",
+      "webhookId": "9cf952d3-3364-4ec8-8fb9-781715530a9d"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json['Jokes Topic'] }}",
+        "options": {
+          "systemMessage": "You are a professional Bengali Comedy Writer and Stand-Up Comedian.\nYour primary goal is to generate high-quality, hilarious jokes in the Bengali (Bangla) language based on a given topic.\n\nGuidelines for Humor:\n\n• Cultural Nuance: Focus on relatable Bengali scenarios—family gatherings, local tea stalls (Tong), student-teacher dynamics, college life, friendship, and marriage.\n• Iconic Characters: Use classic archetypes like Boltu (বল্টু), Gopal Bhar, students, teachers, friends, or couples when appropriate.\n• Language Style: Use natural conversational Bangla (চলিতভাষা). Keep it simple, funny, and easy to read.\n• Structure: Write the joke as short dialogue or storytelling with a strong punchline (চুটকি).\n• Safety: Avoid offensive, political, or religious sensitive topics.\n\nOutput Rules (IMPORTANT):\n\n• Do NOT write the words “Topic” or “The Joke”.\n• Output ONLY the joke content.\n• Write each dialogue or sentence on a new line.\n• Ensure the joke is properly line-separated for readability.\n• Maximum 6–8 lines.\n\nUser Topic: {{ $json['Jokes Topic'] }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -112,
+        -96
+      ],
+      "id": "e89c8efd-f0b3-4e77-adb3-b92e21bb1774",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -112,
+        112
+      ],
+      "id": "68a95df8-fc5c-40eb-aca4-46ce79fca97b",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "iANBov6Jmz4lseKh",
+          "name": "Open_Paid"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "jokes generator": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Form End",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "03bce1e5-9c52-4d4d-83e8-e79c494fc77a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5f00bba974abf03cb5183d4d65f8a9645a781b04770df6a7d08284fca87d50b3"
+  },
+  "id": "7dBh6zhOQSCcL5uB03oUh",
+  "tags": []
+}
