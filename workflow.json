@@ -34,8 +34,7 @@
         -32
       ],
       "id": "116d9933-f231-41ab-a839-655b97e9a216",
-      "name": "jokes generator",
-      "webhookId": "cdd9ebcf-430c-4317-8392-b0d38befe6b4"
+      "name": "jokes generator"
     },
     {
       "parameters": {
@@ -50,8 +49,7 @@
         -64
       ],
       "id": "0b8ad47c-6261-4b6c-964e-63f969545404",
-      "name": "Form End",
-      "webhookId": "9cf952d3-3364-4ec8-8fb9-781715530a9d"
+      "name": "Form End"
     },
     {
       "parameters": {
@@ -88,16 +86,9 @@
         112
       ],
       "id": "68a95df8-fc5c-40eb-aca4-46ce79fca97b",
-      "name": "OpenAI Chat Model",
-      "credentials": {
-        "openAiApi": {
-          "id": "iANBov6Jmz4lseKh",
-          "name": "Open_Paid"
-        }
-      }
+      "name": "OpenAI Chat Model"
     }
   ],
-  "pinData": {},
   "connections": {
     "jokes generator": {
       "main": [
@@ -133,16 +124,9 @@
       ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "availableInMCP": false
-  },
-  "versionId": "03bce1e5-9c52-4d4d-83e8-e79c494fc77a",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "5f00bba974abf03cb5183d4d65f8a9645a781b04770df6a7d08284fca87d50b3"
-  },
-  "id": "7dBh6zhOQSCcL5uB03oUh",
-  "tags": []
+  }
 }
